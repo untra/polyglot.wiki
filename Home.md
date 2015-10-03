@@ -1,0 +1,2 @@
+# Welcome to the polyglot wiki!
+Jekyll Polyglot is an open-source i18n and multi-language support plugin for Jekyll blogs. Polyglot has powerful features that will help blog creators focus on content instead of the cruft. 
