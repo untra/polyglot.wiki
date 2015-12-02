@@ -105,6 +105,103 @@ Then in your html code, you can then access the correct language file with some 
 
 There are other approaches to install rich content onto the website. Get creative!
 
+```
+require 'minitest'
+require 'ostruct'
+require_relative '../../../_plugins/argparser'
+require_relative '../../../_plugins/multilingual'
+include Jekyll
+include Jekyll::Convertible
+
+describe Jekyll::Site do
+  before do
+    @config = Jekyll::Configuration::DEFAULTS
+    @config['languages'] = ['en', 'sp', 'fr', 'de']
+    @config['default_lang'] = 'en'
+    @config['exclude_from_localization'] = ['assets', 'images', 'fonts']
+    @site = Site.new(@config)
+    @site.prepare
+    @site.file_langs = Hash.new
+    @convertible = OpenStruct.new(
+    'site' => @site,
+    'data' => { 'lang' => 'sp' }
+    )
+    @convertible.extend Jekyll::Convertible
+  end
+
+  describe 'When the site gets prepared' do
+    it 'should reset file_langs' do
+      @site.prepare
+      @site.file_langs.length.must_equal 0
+      @site.file_langs.must_equal Hash.new
+    end
+
+    it 'should set the default language' do
+      @site.prepare
+      @site.default_lang.must_equal @config['default_lang']
+    end
+
+    it 'should default the active language to the default language' do
+      @site.prepare
+      @site.active_lang.must_equal @config['default_lang']
+    end
+  end
+
+  describe 'when Convertible.skip? is called' do
+    it 'will correctly return for certain scenarios' do
+      path1 = 'path1' # not set
+      path2 = 'path2' # set to active lang
+      path3 = 'path3' # set to default lang
+      @site.active_lang = 'fr'
+      @site.file_langs[path2] = @site.active_lang
+      @site.file_langs[path3] = @site.default_lang
+      # @site.file_langs[path2] = 'sp'
+      @convertible.lang = @site.default_lang
+      @convertible.skip?(path1).must_equal false
+      @convertible.lang = @site.active_lang
+      @convertible.skip?(path2).must_equal false
+      @convertible.lang = @site.default_lang
+      @convertible.skip?(path2).must_equal true
+      @convertible.lang = @site.default_lang
+      @convertible.skip?(path3).must_equal false
+      @convertible.lang = 'de'
+      @convertible.skip?(path3).must_equal true
+    end
+  end
+
+  describe 'when the relative_url_regex is called' do
+    it 'will add negative lookaheads for every excluded url' do
+      @site.exclude += @config['exclude_from_localization']
+      content = %(
+      href="/assets/sample.css"
+      href="/images/test.jpeg"
+      href="/fonts/helvetica.ttf"
+      )
+      regex = @convertible.relative_url_regex
+      content.gsub(regex, '').must_equal content
+    end
+
+    it 'will capture only relative links' do
+      regex = @convertible.relative_url_regex
+      content = %(
+      http://regexr.com/foo.html?q=bar
+      href="/about/products/"
+      href="/assets/liabilities"
+      href="/images/liabilities"
+      href="/fonts/liabilities"
+      href="/"
+      )
+      answer = ['about/products/',
+                'assets/liabilities',
+                'images/liabilities',
+                'fonts/liabilities',
+                '']
+      arr = content.scan(regex).flatten
+      arr.must_equal answer
+    end
+  end
+end
+```
 
 
 
