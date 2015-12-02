@@ -28,19 +28,25 @@ Firstly, you (and your team, and your managers too if you have a few of those ly
 Secondly, you must (or strongly ought to) provide 100% coverage of rich content through your site. Lets make that distinction.
 
 ## Multilingual Content
-Website Content comes in two flavors: **basic** and **rich**. Basic content is the flat text of blogposts, pages, and non-interactive content. Rich content is interactive, flashy, and composed of shorter strings.
+Website Content comes in two flavors: **basic** and **rich**. 
+
+Basic content is the flat text of blogposts, pages, and non-interactive content. Think pages and posts. Basic content is the fuel for your websites clicks. Polyglot gives basic content fallback support.
+
+Rich content is interactive, flashy, and composed of shorter strings. Think navbars and dropdowns. Rich content is more technical, and keeps your visitors on the site. _There is no fallback support for missing rich content._
 
 ### Basic Content
-Basic content should have a yaml frontmatter that can be edited. You can identify a page's language (in this case, German) by adding:
+For the sake of this example, assume you are adding German Language support to your English website.
+
+Basic content should have a yaml frontmatter that can be edited. You can identify a page's language by adding:
 ```yaml
 lang: de
 ```
-to the pages front matter. Then the German website will use that page in lieu of whatever default language (English) version was provided.
+to the pages frontmatter. Then your German website will use that page in lieu of whatever English version was provided.
 
-If a supported language's (German's) website doesn't have a german page, it defaults to the default languages (English) page instead.
+If a supported languages' (German) website doesn't have a german page, it defaults to the default languages' (English) page instead.
 
 ### Multi-language Rich Content
-Rich content is more complex, as it typically operates on small strings. There are multiple ways to iterate over rich content. Remember **Multi-Language rich content will NOT have fallback support.** You must support all languages in your rich content, _or the site will not compile!_
+Rich content is more complex, as it typically operates on small strings. There are multiple ways to iterate over rich content. Remember, **rich content will NOT have fallback support.** You must support all languages in your rich content, _or the site will not compile!_
 
 ### Liquid Tools
 The following liquid tools are available for use:
@@ -67,54 +73,3 @@ The following liquid tools are available for use:
 `site.active_lang` is the locale code the page is being built for. This is `"de"` for the german version of a page, `"es"` for the spanish version, and so on. It can be accessed through liquid.
 
 Using these tools, you can specify how to attach the correct rich content
-
-### Methods
-* **Access from .yml data**
-
-_Problem:_ You have a short / Medium length string that should be different for german / english / french pages
-
-_Solution:_ to the `_data` folder, make a new `.yml` file containing the translations of your strings, identified by the appropriate locale code.
-```yml
-#hello.yml
-en: Hello
-es: Hola
-de: Hallo
-fr: Bonjour
-```
-Then, get the correct language and access it from the data array
-```html
-{% assign lang = site.active_lang %}
-{{site.data.hello[lang]}}
-```
-
-* **Access from language folder**
-
-_Problem:_ You have rich content that involves multiple language-specific strings arranged in a creative manner (think the masthead), or perhaps videos in seperate languages.
-
-_Solution:_ Organize your rich content into a series of folders, identified by their i18n codes. Then put the translated versions of the rich content into the appropriate folders.
-
-Example:
-```
-.
-├── de
-│   └── about.html
-├── en
-│   └── about.html
-├── es
-│   └── about.html
-└── fr
-    └── about.html
-```
-
-Then in your html code, you can then access the correct language file with some liquid magic.
-```html
-{% assign lang=site.active_lang %}
-{% include home/masthead/{{lang}}/security_intelligence.html %}
-```
-
-There are other approaches to install rich content onto the website. Get creative!
-
-
-
-
-
