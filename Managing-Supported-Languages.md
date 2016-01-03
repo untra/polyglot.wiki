@@ -15,6 +15,7 @@ Assuming you already have a functional single-language website, adding a new lan
 That is truly the hardest part of making a multi-language website.
 
 The following is a checklist of steps for whatever you will likely need to do to add a new language to your website:
+
 1. Edit the above yaml properties
 1. Change your website redirection script (if you have one)
 1. Provide **X%** of translated _basic_ content.
