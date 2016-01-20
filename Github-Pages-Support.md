@@ -8,7 +8,7 @@ You can do this by maintaining your Jekyll content on a separate branch, and onl
 
 ## Automate it!
 
-This process is helped tremendously with a simple build script that will build your website and commit it to your gh-pages. [Here's one](http://www.jokecamp.com/blog/Simple-jekyll-deployment-with-a-shell-script-and-github/). [Here's another](https://gist.github.com/cobyism/4730490). Here's mine:
+This process is helped tremendously with a simple script that will build your website and commit the `_site/` folder to your gh-pages. A lot of people have one. [Here's one](http://www.jokecamp.com/blog/Simple-jekyll-deployment-with-a-shell-script-and-github/). [Here's another](https://gist.github.com/cobyism/4730490). Here's mine:
 ```bash
 # publi.sh
 # change the branch names appropriately
